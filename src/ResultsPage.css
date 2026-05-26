@@ -1,0 +1,91 @@
+/* bpsc-frontend-app/src/ResultsPage.css */
+
+/* REMOVED: Styles for the inline Test Review Section are now in TestReviewPage.css */
+/* .test-review-section { ... } */
+/* .test-review-section h3 { ... } */
+/* .review-question-card { ... } */
+/* .review-question-card.correct { ... } */
+/* .review-question-card.incorrect { ... } */
+/* .review-question-text { ... } */
+/* .review-answer { ... } */
+/* .user-answer { ... } */
+/* .correct-answer-text { ... } */
+/* .incorrect-answer-text { ... } */
+
+/* Styles for the "Review Current Test" button on ResultsPage */
+.review-test-button {
+  background-color: #3b82f6; /* Blue */
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  margin-top: 15px;
+  display: block; /* Make it a block element to center */
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.review-test-button:hover {
+  background-color: #2563eb; /* Darker blue */
+}
+
+/* NEW: Styles for the "Review Test" button for past scores */
+.review-past-test-button {
+  background-color: #6b7280; /* Gray */
+  color: white;
+  border: none;
+  padding: 6px 12px; /* Slightly smaller padding */
+  border-radius: 6px; /* Slightly less rounded */
+  cursor: pointer;
+  font-size: 0.85rem; /* Smaller font */
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  margin-top: 10px; /* Space from score details */
+  align-self: flex-end; /* Align to the right in flex container */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.review-past-test-button:hover {
+  background-color: #4b5563; /* Darker gray */
+}
+
+/* Ensure existing styles are not broken */
+.results-page-container {
+  /* ... existing styles ... */
+}
+.current-test-result-card {
+  /* ... existing styles ... */
+}
+.past-scores-header {
+  /* ... existing styles ... */
+}
+.results-actions {
+  /* ... existing styles ... */
+}
+.past-scores-list {
+  /* ... existing styles ... */
+}
+.past-score-item {
+  /* Ensure past-score-item can accommodate the new button */
+  display: flex;
+  flex-direction: column; /* Default to column */
+  align-items: flex-start;
+  gap: 10px; /* Space between details and button */
+}
+
+@media (min-width: 640px) {
+  .past-score-item {
+    flex-direction: row; /* Row on larger screens */
+    justify-content: space-between;
+    align-items: center;
+    gap: 0; /* Remove gap when in row */
+  }
+  .review-past-test-button {
+    margin-top: 0; /* Remove top margin when in row */
+  }
+}

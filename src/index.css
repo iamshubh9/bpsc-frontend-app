@@ -1,13 +1,534 @@
+/* bpsc-frontend-app/src/index.css */
+/* Basic reset and font */
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  margin: 0; /* Remove default browser margin */
+  font-family: 'Inter', sans-serif; /* Use 'Inter' font (if available on user's system) or a generic sans-serif */
+  -webkit-font-smoothing: antialiased; /* Improve font rendering on macOS */
+  -moz-osx-osx-font-smoothing: grayscale; /* Improve font rendering on Firefox on macOS */
+  background-color: #f0f4f8; /* A light gray-blue background color for the entire page */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Global container styling for the main application wrapper */
+.app-container {
+  min-height: 100vh; /* Ensures the container takes at least the full viewport height */
+  background: linear-gradient(to bottom right, #e0f2f7, #c5e1ed); /* A subtle light blue gradient background */
+  padding: 20px; /* Reverted padding */
+  box-sizing: border-box;
+  display: flex; /* Reverted display */
+  flex-direction: column;
+}
+
+/* Styling for the header section */
+.header-container {
+  display: flex;
+  flex-direction: column; /* Reverted: Stack items vertically by default */
+  justify-content: center; /* Center content horizontally */
+  align-items: center; /* Center content vertically */
+  padding: 20px 0; /* Reverted padding */
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* App Title */
+.app-title {
+  font-size: 2.5rem; /* Reverted font size */
+  font-weight: 800;
+  color: #312e81;
+  margin-bottom: 30px; /* Reverted margin */
+  flex-shrink: 0;
+}
+
+/* REMOVED: Global Navigation Buttons Container */
+/* .global-nav-buttons { ... } */
+
+/* REMOVED: Styles for global navigation buttons */
+/* .global-nav-button { ... } */
+/* .global-nav-button .icon-left { ... } */
+
+/* User Info and Logout Button styles */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px; /* Reverted margin */
+  background-color: #e0f7fa; /* Reverted background */
+  padding: 8px 15px; /* Reverted padding */
+  border-radius: 20px; /* Reverted border-radius */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Reverted shadow */
+  margin-left: auto; /* Reverted: Push to the right */
+  order: 2; /* Reverted: Ensure it comes after the title */
+  flex-shrink: 0;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.welcome-message {
+  font-size: 0.95rem;
+  color: #00796b;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.logout-button {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.logout-button:hover {
+  background-color: #dc2626;
+}
+
+/* Styles for the "Back to Dashboard" button in the header */
+.back-to-dashboard-button {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.back-to-dashboard-button:hover {
+  background-color: #5a6268;
+}
+
+/* Common styling for content cards */
+.test-page-container,
+.results-page-container,
+.performance-analytics-page-container,
+.daily-challenge-page-container,
+.leaderboard-page-container,
+.review-page-container {
+  max-width: 1200px; /* <-- FIXED: Increased max-width for all main content pages */
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+}
+
+/* Dashboard card specific width */
+.dashboard-card {
+  max-width: 1000px; /* <-- CHANGED: Increased max-width for dashboard card */
+  /* Other dashboard-card styles remain here */
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  width: 100%;
+  text-align: center;
+}
+
+
+/* Styles for loading and error messages */
+.loading-container, .error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.loading-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.error-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+/* Test Page Specific Styles */
+.test-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.test-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2d3748;
+  margin-bottom: 16px;
+}
+
+.controls-container { /* This is for Dashboard now, not TestPage */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.subject-select, .difficulty-select { /* These are for Dashboard now */
+  padding: 8px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  font-size: 1rem;
+  color: #4a5568;
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22%234A5568%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M5.293%207.293a1%201%200%20011.414%200L10%2010.586l3.293-3.293a1%201%200%20111.414%201.414l-4%204a1%201%200%2001-1.414%200l-4-4a1%201%200%20010-1.414z%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 0.7em top 50%, 0 0;
+  background-size: 0.65em auto, 100%;
+}
+
+/* Buttons for TestPage and Dashboard */
+.load-test-button, .generate-ai-button, .retake-test-button {
+  background-color: #3b82f6; /* Blue color */
+  color: #ffffff;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+}
+
+.load-test-button:hover {
+  background-color: #2563eb; /* Darker blue on hover */
+}
+
+.generate-ai-button {
+  background-color: #9333ea; /* Purple color */
+}
+
+.generate-ai-button:hover {
+  background-color: #7e22ce; /* Darker purple on hover */
+}
+
+/* Removed .back-button from here as it's now .header-nav-button */
+
+.load-test-button:disabled, .generate-ai-button:disabled, .header-nav-button:disabled, .retake-test-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ai-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+
+.question-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.question-text {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column; /* Reverted: Stack items vertically */
+  align-items: flex-start; /* Reverted: Align items to the start */
+  flex-wrap: wrap;
+  white-space: normal; /* Reverted: Normal whitespace handling */
+}
+
+.difficulty-tag, .subject-tag {
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  margin-left: 12px; /* Reverted: Restore left margin */
+  margin-top: 0; /* Reverted: Remove top margin */
+  white-space: nowrap;
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option-label {
+  display: flex;
+  align-items: flex-start; /* Reverted: Align items to start for multi-line options */
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  background-color: #f7fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.option-label:hover {
+  background-color: #edf2f7;
+}
+
+.option-label.selected {
+  background-color: #e0f2fe;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.5);
+}
+
+.option-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #cbd5e0;
+  border-radius: 50%;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.option-radio:checked {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.option-radio:checked::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.option-text {
+  margin-left: 12px;
+  color: #4a5568;
+  font-size: 1rem;
+  line-height: 1.4;
+  white-space: normal; /* Reverted: Normal whitespace handling */
+}
+
+.submit-button-container {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.submit-test-button {
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  font-size: 1.125rem;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  transform: scale(1);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.submit-test-button:hover {
+  background-color: #1d4ed8;
+  transform: scale(1.05);
+}
+
+.submit-test-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: scale(1);
+}
+
+.no-questions-message {
+    text-align: center;
+    color: #6b7280;
+    font-size: 1rem;
+    padding: 20px;
+    background-color: #f3f4f6;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+
+/* --- Results Page Specific Styles (will be used by ResultsPage.js) --- */
+.results-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2d3748;
+  margin-bottom: 16px;
+}
+
+.current-test-result-card {
+  background-color: #eff6ff;
+  border-left: 4px solid #60a5fa;
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+
+.current-score-text {
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: #1e40af;
+}
+
+.score-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.result-details {
+  color: #4a5568;
+  font-size: 0.875rem;
+  margin-top: 8px;
+}
+
+.error-message-card {
+  background-color: #fef2f2;
+  border-left: 4px solid #ef4444;
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+
+.past-scores-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.past-scores-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #4a5568;
+}
+
+.results-actions { /* New container for buttons on results page */
+  display: flex;
+  gap: 15px; /* Space between buttons */
+  flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+  justify-content: center; /* Center buttons horizontally */
+}
+
+.retake-test-button {
+  background-color: #10b981;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.retake-test-button:hover {
+  background-color: #059669;
+}
+
+.past-scores-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.past-score-item {
+  background-color: #f7fafc;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* Media query for responsiveness: styles for screens wider than 640px (small screens and up) */
+@media (min-width: 640px) {
+  .header-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .app-title {
+    margin-bottom: 0;
+  }
+  .user-info {
+    margin-top: 0;
+  }
+  /* Align header actions to the right */
+  .header-actions {
+    margin-top: 0;
+    margin-left: auto; /* Push to the right */
+    order: 2; /* Ensure it comes after the title */
+  }
+  .test-header {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .controls-container {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+  .past-score-item {
+    flex-direction: row;
+    align-items: center;
+  }
+  .difficulty-tag {
+    margin-top: 0;
+  }
+  .results-actions { /* Align buttons to the right on larger screens */
+    justify-content: flex-end;
+  }
+}
+
+.past-score-text {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.past-score-details {
+  font-size: 0.875rem;
+  color: #718096;
+}
+
+.user-id-display {
+  text-align: center;
+  margin-top: 24px;
+  color: #4a5568;
+  font-size: 0.875rem;
+}
+
+.user-id-value {
+  font-family: monospace;
+  background-color: #e2e8f0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
 }

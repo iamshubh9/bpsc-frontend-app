@@ -1,0 +1,116 @@
+/* bpsc-frontend-app/src/LeaderboardPage.css */
+
+.leaderboard-page-container {
+  max-width: 960px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+}
+
+.leaderboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.leaderboard-header .back-button {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.leaderboard-header .back-button:hover {
+  background-color: #5a6268;
+}
+
+.leaderboard-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #312e81;
+  margin: 0;
+  flex-grow: 1;
+  text-align: center;
+}
+
+.leaderboard-loading, .leaderboard-error, .leaderboard-no-data {
+  text-align: center;
+  font-style: italic;
+  color: #6c757d;
+  padding: 20px 0;
+  font-size: 1.1rem;
+}
+
+.leaderboard-content {
+  margin-top: 20px;
+}
+
+.leaderboard-table-header, .leaderboard-list-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 15px;
+  font-size: 1rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.leaderboard-table-header {
+  font-weight: bold;
+  background-color: #f0f4f8;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  color: #312e81;
+}
+
+.leaderboard-list-item {
+  background-color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.leaderboard-list-item:nth-child(odd) {
+  background-color: #f7fafc;
+}
+
+.leaderboard-list-item:hover {
+  background-color: #e0f2fe;
+}
+
+.rank-col { flex-basis: 10%; text-align: left; }
+.name-col { flex-basis: 40%; text-align: left; }
+.score-col { flex-basis: 25%; text-align: right; }
+.date-col { flex-basis: 25%; text-align: right; }
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .leaderboard-page-container {
+    padding: 20px;
+  }
+  .leaderboard-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .leaderboard-header .back-button {
+    width: 100%;
+  }
+  .leaderboard-title {
+    font-size: 1.75rem;
+  }
+  .leaderboard-table-header, .leaderboard-list-item {
+    font-size: 0.9rem;
+    padding: 8px 10px;
+  }
+  .rank-col { flex-basis: 15%; }
+  .name-col { flex-basis: 45%; }
+  .score-col { flex-basis: 40%; } /* Score takes more space */
+  .date-col { display: none; } /* Hide date on very small screens */
+}

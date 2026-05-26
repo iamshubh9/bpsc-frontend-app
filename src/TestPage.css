@@ -1,0 +1,175 @@
+/* bpsc-frontend-app/src/TestPage.css */
+/* Styles specific to the TestPage component for layout and organization */
+
+.test-header {
+  display: flex;
+  flex-direction: column; /* Stack items by default */
+  align-items: center; /* Center items horizontally */
+  margin-bottom: 30px; /* Space below header */
+  padding-bottom: 20px; /* Add internal padding for visual separation */
+  border-bottom: 1px solid #e2e8f0; /* Subtle separator line */
+  gap: 15px; /* Reduced gap for a tighter feel */
+}
+
+.test-details-display { /* Styles for the wrapper around test title and sub-details */
+  text-align: center;
+  margin-bottom: 0; /* Remove bottom margin as gap handles spacing */
+}
+
+.test-main-title { /* Style for the main test title */
+  font-size: 1.8rem; /* Slightly smaller for better integration */
+  font-weight: bold;
+  color: #312e81;
+  margin-bottom: 5px; /* Reduced space below main title */
+}
+
+.test-sub-details { /* Style for subject, difficulty, questions line */
+  font-size: 1rem; /* Slightly smaller */
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.test-sub-details .detail-value { /* Highlight values in sub-details */
+  font-weight: 700;
+  color: #2d3748;
+}
+
+/* Timer Display Styles - Smaller and more integrated */
+.timer-display {
+  font-size: 1.4rem; /* Smaller font size */
+  font-weight: bold;
+  color: #312e81;
+  background-color: #e0f7fa;
+  padding: 8px 15px; /* Reduced padding */
+  border-radius: 8px; /* Slightly less rounded */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Softer shadow */
+  margin-bottom: 0; /* Remove bottom margin as gap handles spacing */
+  min-width: unset; /* Remove min-width to allow content-based sizing */
+  text-align: center;
+  white-space: nowrap; /* Prevent timer text from wrapping */
+}
+
+.timer-display.warning { /* Style for last minute */
+  color: #dc2626;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); } /* Less aggressive pulse */
+}
+
+.test-control-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 15px; /* Reduced gap between buttons */
+  margin-top: 10px; /* Small space above buttons if title is separate */
+}
+
+/* Top Submit Button Container */
+.top-submit-button-container {
+    text-align: center;
+    margin-bottom: 25px; /* Slightly reduced space below the top submit button */
+}
+
+/* Adjustments for question cards if needed */
+.question-card {
+  margin-bottom: 20px; /* Consistent spacing between cards */
+}
+
+/* NEW: Loading Animation Styles (Bouncing Dots) */
+.loading-animation-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px; /* Ensure sufficient height for the animation */
+  text-align: center;
+  padding: 20px;
+  background-color: #f0f8ff; /* Light blue background */
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  margin-top: 30px;
+}
+
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  height: 40px; /* Height for the dots to bounce */
+}
+
+.loader::before,
+.loader::after,
+.loader span {
+  content: '';
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: #3498db; /* Blue dots */
+  margin: 0 5px;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.loader::before {
+  animation-delay: -0.32s;
+}
+
+.loader span {
+  animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+.loading-message {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #312e81;
+  margin-bottom: 10px;
+}
+
+.loading-sub-message {
+  font-size: 1rem;
+  color: #6b7280;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+
+/* Responsive adjustments for TestPage header */
+@media (min-width: 640px) {
+  .test-header {
+    flex-direction: row; /* Arrange items in a row on larger screens */
+    justify-content: space-between; /* Space them out */
+    align-items: center;
+    gap: 15px; /* Add a consistent gap for row layout */
+  }
+
+  .test-details-display { /* Adjust for row layout */
+    text-align: left;
+    margin-right: auto; /* Push other elements to the right */
+    margin-bottom: 0;
+  }
+
+  .timer-display {
+    order: 1; /* Place timer after test details on larger screens */
+    margin-right: 15px; /* Space between timer and buttons */
+  }
+
+  .test-control-buttons {
+    order: 2; /* Place buttons after timer */
+    justify-content: flex-end;
+    margin-top: 0;
+  }
+}

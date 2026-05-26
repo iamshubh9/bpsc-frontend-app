@@ -1,0 +1,416 @@
+/* bpsc-frontend-app/src/Chatbot.css */
+
+.chatbot-container {
+  position: fixed; /* Fixed position on the screen */
+  bottom: 20px; /* 20px from bottom */
+  right: 20px; /* 20px from right */
+  width: 950px; /* <-- CHANGED: Significantly increased default width for open state */
+  height: 60px; /* Minimized height */
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  overflow: hidden; /* Ensure content is clipped */
+  transition: all 0.3s ease-in-out; /* Smooth transitions for open/minimize */
+  z-index: 1000; /* Ensure it's above other content */
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', sans-serif;
+}
+
+.chatbot-container.open {
+  height: 700px; /* Expanded height */
+  width: 950px; /* <-- CHANGED: Ensure width remains consistent with default width */
+}
+
+.chatbot-container.minimized {
+  height: 60px; /* Consistent minimized height */
+  width: 350px; /* <-- CHANGED: Increased minimized width to fit title better */
+}
+
+.chatbot-header {
+  background-color: #312e81; /* Dark indigo header */
+  color: white;
+  padding: 15px 20px; /* Increased padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  flex-shrink: 0; /* Prevent header from shrinking */
+}
+
+.chatbot-header h3 {
+  margin: 0;
+  font-size: 1.2rem; /* Slightly larger font */
+  white-space: nowrap; /* Prevents text from wrapping */
+}
+
+.minimize-button {
+  font-size: 1.8rem; /* Larger minimize button */
+  font-weight: bold;
+  line-height: 1;
+}
+
+.chatbot-body {
+  flex-grow: 1; /* Allows body to take remaining space */
+  display: flex;
+  background-color: #f8f9fa;
+  min-height: 0; /* Allow content to shrink within flex container */
+}
+
+.chat-sessions-sidebar { /* Styles for the left sidebar */
+  width: 250px; /* Reverted sidebar width to 250px for better balance */
+  background-color: #f1f5f9;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto; /* Ensure sidebar itself is scrollable */
+  padding: 10px;
+}
+
+.new-chat-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.new-chat-button:hover {
+  background-color: #059669;
+}
+
+.chat-sessions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.chat-session-item {
+  padding: 8px 10px;
+  background-color: #e2e8f0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-session-item:hover {
+  background-color: #cbd5e0;
+}
+
+.chat-session-item.active {
+  background-color: #3b82f6;
+  color: white;
+}
+
+
+.chat-main-content { /* Wrapper for messages and input area */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  min-width: 0; /* Allow content to shrink within flex container */
+}
+
+.messages-display {
+  flex-grow: 1;
+  overflow-y: auto; /* Enable scrolling for messages */
+  margin-bottom: 15px;
+  padding-right: 8px; /* Increased space for scrollbar */
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Allow messages to scroll within flex container */
+}
+
+.messages-display::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages-display::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.messages-display::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.messages-display::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Styles for Markdown content within AI messages */
+/* Ensure basic styling for common markdown elements */
+.message.ai p {
+  margin-top: 0.5em; /* Space above paragraphs */
+  margin-bottom: 0.5em; /* Space below paragraphs */
+  line-height: 1.4; /* Ensure good line spacing */
+}
+
+.message.ai ul, .message.ai ol {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  padding-left: 25px; /* Indent lists */
+  list-style-position: outside; /* Ensure bullet/number is outside content */
+}
+
+.message.ai ul li, .message.ai ol li {
+  display: list-item; /* Explicitly set display to list-item to ensure new lines */
+  margin-bottom: 0.25em; /* <-- CHANGED: Space between list items */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.message.ai ul {
+  list-style-type: disc; /* Ensure bullet points are visible */
+}
+
+.message.ai ol {
+  list-style-type: decimal; /* Ensure numbered lists are visible */
+}
+
+.message.ai strong {
+  font-weight: bold;
+  color: #312e81; /* Make bold text stand out */
+}
+
+.message.ai em {
+  font-style: italic;
+}
+
+.message.ai h1, .message.ai h2, .message.ai h3, .message.ai h4, .message.ai h5, .message.ai h6 {
+  font-weight: bold;
+  margin-top: 1em; /* Space above headings */
+  margin-bottom: 0.5em; /* Space below headings */
+  color: #2d3748; /* Darker color for headings */
+  line-height: 1.2; /* Tighter line height for headings */
+}
+
+.message.ai pre { /* Style for code blocks */
+  background-color: #e9ecef;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  padding: 10px;
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 0.9em;
+  white-space: pre-wrap; /* Allow long lines to wrap */
+  word-break: break-all; /* Break long words */
+}
+
+.message.ai code { /* Style for inline code */
+  font-family: monospace;
+  background-color: #e2e8f0;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+
+.message {
+  padding: 10px 15px; /* Increased padding */
+  border-radius: 18px; /* More rounded corners */
+  margin-bottom: 10px; /* Increased margin */
+  max-width: 95%; /* <-- CHANGED: Increased max-width for messages */
+  word-wrap: break-word; /* Ensure long words wrap */
+  font-size: 1rem; /* Slightly larger font size */
+  line-height: 1.4; /* Improved readability for longer texts */
+}
+
+.message.user {
+  background-color: #e0f2fe; /* Light blue for user messages */
+  align-self: flex-end; /* Align to right */
+  margin-left: auto;
+  border-bottom-right-radius: 5px; /* Slightly larger pointy corner */
+}
+
+.message.ai {
+  background-color: #e9ecef; /* Light gray for AI messages */
+  align-self: flex-start; /* Align to left */
+  margin-right: auto;
+  border-bottom-left-radius: 5px; /* Slightly larger pointy corner */
+}
+
+/* Loading dots for AI response */
+.message.ai.loading span {
+  animation: bounceDot 1.4s infinite ease-in-out both;
+  display: inline-block;
+  margin: 0 2px; /* Slightly more space between dots */
+  opacity: 0;
+}
+
+@keyframes bounceDot {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.welcome-message {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  margin-top: 20px;
+  font-size: 1rem; /* Consistent font size */
+}
+
+.chatbot-input-area {
+  display: flex;
+  flex-direction: column; /* Stack input and buttons vertically */
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e9ecef;
+  flex-shrink: 0; /* Prevent input area from shrinking */
+}
+
+.chatbot-input-area input {
+  flex-grow: 1;
+  padding: 12px; /* Increased padding */
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font-size: 1rem; /* Consistent font size */
+}
+
+.chatbot-buttons { /* Wrapper for send and note buttons */
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end; /* Align buttons to the right */
+}
+
+.chatbot-input-area button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 18px; /* Increased padding */
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem; /* Consistent font size */
+  transition: background-color 0.2s ease;
+}
+
+.chatbot-input-area button:hover {
+  background-color: #2563eb;
+}
+
+.chatbot-input-area button:disabled {
+  background-color: #a0c4ff;
+  cursor: not-allowed;
+}
+
+.chatbot-input-area .note-button {
+  background-color: #10b981; /* Green for note button */
+}
+
+.chatbot-input-area .note-button:hover {
+  background-color: #059669;
+}
+
+/* NEW: Styles for the Notepad */
+.notepad-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 500px; /* Same width as chatbot */
+  height: 500px;
+  background-color: #fcfcfc;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  z-index: 1001; /* Ensure it's above the chatbot */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+.notepad-header {
+  background-color: #6c757d; /* Gray header */
+  color: white;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  cursor: grab; /* Indicates it's draggable if we implement that later */
+}
+
+.notepad-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.notepad-close-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+}
+
+.notepad-textarea {
+  flex-grow: 1;
+  padding: 15px;
+  border: none;
+  outline: none;
+  resize: none; /* Prevent manual resizing */
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #2d3748;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .chatbot-container, .notepad-container {
+    width: 90%;
+    right: 5%;
+    left: 5%;
+    bottom: 15px;
+  }
+  .chatbot-container.minimized {
+    width: 200px;
+  }
+  .chatbot-container.open {
+    height: 70vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .chatbot-container, .notepad-container {
+    width: 95%;
+    right: 2.5%;
+    left: 2.5%;
+  }
+  .chatbot-input-area {
+    flex-wrap: wrap;
+  }
+  .chatbot-buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .chatbot-input-area button {
+    flex-basis: 48%;
+  }
+  .chatbot-input-area input {
+    flex-basis: 100%;
+  }
+}

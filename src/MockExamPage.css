@@ -1,0 +1,84 @@
+/* bpsc-frontend-app/src/MockExamPage.css */
+
+.mock-exam-page-container {
+  max-width: 1200px; /* NEW: Matches general content width */
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+}
+
+.mock-exam-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 15px;
+}
+
+.mock-exam-details-display {
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.mock-exam-main-title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #312e81;
+  margin-bottom: 5px;
+}
+
+.mock-exam-sub-details {
+  font-size: 1.1rem;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.mock-exam-sub-details .detail-value {
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.timer-display {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #312e81;
+  background-color: #e0f7fa;
+  padding: 8px 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 0;
+  min-width: unset;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.timer-display.warning {
+  color: #dc2626;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); }
+}
+
+/* Inherit general styles from index.css */
+/* .back-button, .loading-animation-container, .question-card, etc. */
+
+/* Responsive adjustments */
+@media (min-width: 640px) {
+  .mock-exam-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+  }
+  .mock-exam-details-display {
+    text-align: left;
+    margin-right: auto;
+  }
+}

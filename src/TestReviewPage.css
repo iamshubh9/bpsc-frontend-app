@@ -1,0 +1,172 @@
+/* bpsc-frontend-app/src/TestReviewPage.css */
+
+.review-page-container {
+  max-width: 960px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  position: relative; /* Make container relative for absolute positioning of buttons */
+}
+
+.review-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+  /* position: relative; Removed, as review-page-container is now relative */
+}
+
+.review-main-title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #312e81;
+  margin-bottom: 10px;
+}
+
+.review-details-summary {
+  font-size: 1.1rem;
+  color: #4a5568;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.review-details-summary .detail-value {
+  font-weight: 700;
+  color: #2d3748;
+}
+
+/* Styles for the button container in the review header */
+.review-header-buttons {
+  position: absolute; /* Position absolutely within the review-page-container */
+  top: 20px; /* Adjust as needed */
+  right: 20px; /* Align to the right */
+  display: flex;
+  gap: 10px; /* Space between buttons */
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  justify-content: flex-end; /* Align buttons to the right within their container */
+  z-index: 10; /* Ensure buttons are above other content if overlapping */
+}
+
+/* Adjust review-actions for the error case, if it still exists */
+.review-page-container .error-container .review-actions {
+  position: static; /* Override absolute positioning for error case */
+  margin-top: 20px;
+}
+
+
+.review-questions-list {
+  margin-top: 20px;
+}
+
+.review-question-card {
+  background-color: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.review-question-card.correct {
+  border-left: 5px solid #10b981; /* Green border for correct */
+  background-color: #ecfdf5; /* Very light green background */
+}
+
+.review-question-card.incorrect {
+  border-left: 5px solid #ef4444; /* Red border for incorrect */
+  background-color: #fef2f2; /* Very light red background */
+}
+
+.review-question-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 10px;
+}
+
+.review-answer {
+  font-size: 0.95rem;
+  color: #4a5568;
+  margin-bottom: 5px;
+}
+
+.user-answer {
+  font-weight: bold;
+}
+
+.correct-answer-text {
+  color: #047857; /* Dark green */
+}
+
+.incorrect-answer-text {
+  color: #b91c1c; /* Dark red */
+}
+
+.explanation-label {
+  font-weight: bold;
+  color: #2d3748;
+}
+
+.review-explanation {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e0;
+}
+
+.get-explanation-button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  flex-shrink: 0; /* Prevent button from shrinking */
+}
+
+.get-explanation-button:hover {
+  background-color: #2563eb;
+}
+
+.get-explanation-button:disabled {
+  background-color: #a0c4ff;
+  cursor: not-allowed;
+}
+
+/* Ensure .header-nav-button styles are applied to buttons in review-header-buttons */
+.review-header-buttons .header-nav-button {
+  background-color: #6c757d; /* Gray color */
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.review-header-buttons .header-nav-button:hover {
+  background-color: #5a6268;
+}
+
+
+/* Responsive adjustments for review-header-buttons */
+@media (max-width: 768px) {
+  .review-header-buttons {
+    position: static;
+    width: 100%;
+    justify-content: center;
+    margin-top: 20px;
+    top: auto;
+    right: auto;
+  }
+}

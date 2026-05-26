@@ -1,0 +1,376 @@
+/* bpsc-frontend-app/src/Dashboard.css */
+.dashboard-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 100px); /* Adjust height to account for header */
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.dashboard-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  padding: 25px; /* <-- CHANGED: Reduced padding */
+  width: 100%;
+  max-width: 900px; /* <-- CHANGED: Increased max-width for dashboard card */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* <-- CHANGED: Reduced gap */
+}
+
+.dashboard-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #312e81;
+  margin-bottom: 0;
+}
+
+.dashboard-subtitle {
+  font-size: 1rem;
+  color: #4a5568;
+  margin-bottom: 15px; /* <-- CHANGED: Reduced margin */
+}
+
+/* Top-level Dashboard Navigation Styles */
+.top-dashboard-nav {
+  display: flex; /* <-- FIXED: Use flexbox for single line layout */
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  justify-content: center;
+  gap: 10px; /* <-- CHANGED: Reduced gap */
+  margin-bottom: 25px; /* <-- CHANGED: Reduced margin */
+}
+
+.dashboard-nav-button {
+  padding: 12px 15px; /* <-- CHANGED: Reduced padding for a more compact look */
+  border-radius: 10px;
+  font-size: 0.95rem; /* <-- CHANGED: Reduced font size */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 50px; /* <-- CHANGED: Reduced min-height */
+  flex: none;
+}
+
+.dashboard-nav-button .icon-left {
+  margin-right: 8px;
+  font-size: 1rem; /* <-- CHANGED: Reduced icon size */
+}
+
+.dashboard-nav-button.primary-nav {
+  background-color: #3b82f6; /* Blue */
+  color: #ffffff;
+}
+
+.dashboard-nav-button.primary-nav:hover {
+  background-color: #2563eb;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-nav-button.secondary-nav {
+  background-color: #6b7280; /* Gray */
+  color: #ffffff;
+}
+
+.dashboard-nav-button.secondary-nav:hover {
+  background-color: #4b5563;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-nav-button.daily-challenge-button {
+  background-color: #ff9800; /* Orange */
+}
+
+.dashboard-nav-button.daily-challenge-button:hover {
+  background-color: #f57c00;
+  transform: translateY(-3px); /* <-- FIXED: Added hover effect */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* <-- FIXED: Added hover effect */
+}
+
+.dashboard-nav-button.leaderboard-button {
+  background-color: #4caf50; /* Green */
+}
+
+.dashboard-nav-button.leaderboard-button:hover {
+  background-color: #388e3c;
+  transform: translateY(-3px); /* <-- FIXED: Added hover effect */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* <-- FIXED: Added hover effect */
+}
+
+.dashboard-section {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 0;
+  background-color: #f7fafc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  flex: 1;
+}
+
+/* Styles for the prominent "Take Mock Exam" Section */
+.mock-exam-section {
+  background-color: #fff3e0;
+  border-color: #ffb74d;
+  padding: 15px; /* <-- CHANGED: Reduced padding to decrease height */
+  margin-bottom: 0;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px; /* <-- CHANGED: Reduced gap */
+}
+
+.mock-exam-section h3 {
+  font-size: 1.6rem; /* <-- CHANGED: Reduced font size */
+  color: #e65100;
+  margin-bottom: 0;
+}
+
+.mock-exam-section .section-description {
+  font-size: 0.9rem; /* <-- CHANGED: Reduced font size */
+  color: #4a5568;
+  margin-bottom: 0;
+}
+
+.mock-exam-status-display {
+  font-size: 1rem; /* <-- CHANGED: Reduced font size */
+  font-weight: 600;
+  color: #e65100;
+  margin-bottom: 0;
+}
+
+.mock-exam-status-display .exam-status.ready {
+  color: #10b981;
+  font-weight: bold;
+}
+
+.mock-exam-status-display .exam-status.countdown {
+  color: #e65100;
+}
+
+.dashboard-button.mock-exam-button {
+  background-color: #e65100;
+  color: #ffffff;
+  padding: 12px 25px; /* <-- CHANGED: Reduced padding */
+  font-size: 1rem; /* <-- CHANGED: Reduced font size */
+  font-weight: bold;
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-button.mock-exam-button:disabled {
+  background-color: #ffcc80;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.dashboard-button.mock-exam-button:hover:not(:disabled) {
+  background-color: #ff8f00;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Styles for the prominent "Start Your Prep" Section */
+.start-prep-section {
+  background-color: #e0f2fe;
+  border-color: #a7d9ed;
+  padding: 25px;
+  margin-bottom: 0;
+}
+
+.start-prep-section h3 {
+  font-size: 1.6rem;
+  color: #312e81;
+  margin-bottom: 10px;
+}
+
+.start-prep-section .section-description {
+  font-size: 0.9rem;
+  color: #4a5568;
+  margin-bottom: 20px;
+}
+
+.dashboard-button.large-start-button {
+  padding: 15px 30px;
+  font-size: 1.3rem;
+  border-radius: 12px;
+  background-color: #10b981;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-button.large-start-button:hover {
+  background-color: #059669;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Styles for form groups within test configuration */
+.test-config-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.test-config-options .form-group {
+  flex: 1 1 180px;
+  min-width: 140px;
+  text-align: left;
+}
+
+.test-config-options .full-width-group {
+  flex-basis: 100%;
+  max-width: 100%;
+}
+
+/* Styles for the checkbox group */
+.test-config-options .checkbox-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-basis: 100%;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.test-config-options .checkbox-group label {
+  margin-bottom: 0;
+  margin-left: 8px;
+  font-weight: normal;
+}
+
+.test-config-options .config-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-right: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.test-config-options .config-checkbox:checked {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.test-config-options .config-checkbox:checked::after {
+  content: '✔';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+}
+
+
+.config-select, .config-input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  color: #4a5568;
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22%234A5568%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M5.293%207.293a1%201%200%20011.414%200L10%2010.586l3.293-3.293a1%201%200%20111.414%201.414l-4%204a1%201%200%2001-1.414%200l-4-4a1%201%200%20010-1.414z%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 0.7em top 50%, 0 0;
+  background-size: 0.65em auto, 100%;
+}
+
+.dashboard-button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.primary-button {
+  background-color: #3b82f6; /* Blue */
+  color: #ffffff;
+}
+
+.primary-button:hover {
+  background-color: #2563eb; /* Darker blue */
+  transform: translateY(-2px);
+}
+
+.secondary-button {
+  background-color: #6b7280; /* Gray */
+  color: #ffffff;
+}
+
+.secondary-button:hover {
+  background-color: #4b5563; /* Darker gray */
+  transform: translateY(-2px);
+}
+
+.view-scores-section p {
+  color: #4a5568;
+  margin-bottom: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .dashboard-card {
+    padding: 20px;
+  }
+  .dashboard-title {
+    font-size: 1.5rem;
+  }
+  .dashboard-subtitle {
+    font-size: 0.9rem;
+  }
+  .dashboard-section h3 {
+    font-size: 1.25rem;
+  }
+  .test-config-options {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dashboard-button {
+    width: 100%;
+  }
+  .test-config-options .checkbox-group {
+    justify-content: center;
+  }
+  .dashboard-nav-button {
+    width: 100%;
+    max-width: none;
+    padding: 10px 15px;
+    font-size: 1rem;
+  }
+  .dashboard-button.large-start-button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+  }
+  .top-dashboard-nav { /* Adjust grid for very small screens */
+    grid-template-columns: 1fr;
+  }
+}
